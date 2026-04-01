@@ -2,7 +2,7 @@ package BaiTapMonJava.BaiTapThucHanh.BTTH2_23521793.Bai_3;
 
 public class Chuong {
     private int maChuong;
-    private int soDongVat = 0;
+    private int soDongVatHienTai = 0;
     private DongVat[] dsDongVat;
     private int MAX_DONG_VAT = 20;
 
@@ -11,10 +11,14 @@ public class Chuong {
         this.dsDongVat = new DongVat[MAX_DONG_VAT];
     }
 
+    public int getMaChuong() {
+        return maChuong;
+    }
+
     public void addNhieuDongVat(DongVat[] dvs) {
         if (dvs == null) return;
 
-        if ((soDongVat + dvs.length) > MAX_DONG_VAT) {
+        if ((soDongVatHienTai + dvs.length) > MAX_DONG_VAT) {
             System.out.println("Khong the them toan bo " + dvs.length + " con vat!");
             return;
         }
@@ -25,7 +29,7 @@ public class Chuong {
     }
 
     public void addMotDongVat(DongVat dv) {
-        if (soDongVat >= MAX_DONG_VAT) {
+        if (soDongVatHienTai >= MAX_DONG_VAT) {
             System.out.println("Chuong da day!");
             return;
         }
@@ -33,7 +37,7 @@ public class Chuong {
         for (int i = 0; i < MAX_DONG_VAT; i++) {
             if (dsDongVat[i] == null) {
                 this.dsDongVat[i] = dv;
-                soDongVat++;
+                soDongVatHienTai++;
                 return;
             }
         }
@@ -58,7 +62,7 @@ public class Chuong {
             int viTriTrongDs = viTriDongVatTrongDs(maConVats[i]);
             if (viTriTrongDs != -1) {
                 dsDongVat[viTriTrongDs] = null;
-                soDongVat--;
+                soDongVatHienTai--;
             }
         }
     }
@@ -67,7 +71,17 @@ public class Chuong {
         int viTriTrongDs = viTriDongVatTrongDs(maConVat);
         if (viTriTrongDs != -1) {
             dsDongVat[viTriTrongDs] = null;
-            soDongVat--;
+            soDongVatHienTai--;
+        }
+    }
+
+    public void printChuongInfo() {
+        System.out.println("\nMa chuong: " + maChuong);
+        System.out.println("Danh sach dong vat trong chuong (maConVat, loaiDongVat, ten, moTa, moTaRieng, tiengKeu)");
+        for (int i = 0; i  < MAX_DONG_VAT; i++) {
+            if (dsDongVat[i] != null) {
+                System.out.println(dsDongVat[i]);
+            }
         }
     }
 }

@@ -6,7 +6,7 @@ import BaiTapMonJava.BaiTapThucHanh.BTTH2_23521793.Bai_3.interfaces.Flyable;
 
 public class ChimBoNong extends DongVat implements Runable, Swimmable, Flyable {
     public ChimBoNong(int maConVat, String ten, String moTaRieng) {
-        super(maConVat, ten, "Co mo dai, rong, than hinh to lon", moTaRieng, "Khò khè");
+        super(maConVat, "Chim bo nong", ten, "Co mo dai, rong", moTaRieng, "Khò khè");
     }
 
     public void chay() {

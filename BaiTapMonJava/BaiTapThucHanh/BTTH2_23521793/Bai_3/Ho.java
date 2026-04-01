@@ -5,7 +5,7 @@ import BaiTapMonJava.BaiTapThucHanh.BTTH2_23521793.Bai_3.interfaces.Runable;
 
 public class Ho extends DongVat implements Runable, Roarable {
     public Ho(int maConVat, String ten, String moTaRieng) {
-        super(maConVat, ten, "Chua son lam", moTaRieng, "Gràooo gràooo");
+        super(maConVat, "Ho", ten, "Chua son lam", moTaRieng, "Gràooo gràooo");
     }
 
     public void chay() {
